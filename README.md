@@ -32,6 +32,4 @@ Test unitaire vérifiant la grille obtenue après un nombre donné d'itérations
 
 Auteurs:
 
-Prénom NOM
-
-Prénom NOM
+Issam MERDAS & Riad LEBBOUZ
