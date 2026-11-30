@@ -1,0 +1,168 @@
+@startuml
+interface Renderer {
+    +render(grid, iteration): void
+    +isRunning(): bool
+    +shouldStep(): bool
+}
+
+class Game {
+    -grid: Grid
+    -rule: unique_ptr<Rule>
+    -iteration: int
+    -maxIterations: int
+    -lastChanged: bool
+    +Game(grid, unique_ptr<Rule>, maxIterations)
+    +step(): bool
+    +run(renderer): void
+    +isFinished(): bool
+    +getGrid(): const Grid&
+    +grid(): const Grid&
+    +getIteration(): int
+}
+
+class Grid {
+    -rows: std::size_t
+    -cols: std::size_t
+    -cells: vector<Cell>
+    -neighborhood: unique_ptr<Neighborhood>
+    +Grid(rows: std::size_t, cols: std::size_t, unique_ptr<Neighborhood>)
+    +getRows(): std::size_t
+    +getCols(): std::size_t
+    +rows(): std::size_t
+    +cols(): std::size_t
+    +at(r, c): Cell&
+    +isAlive(r, c): bool
+    +setCell(r, c, unique_ptr<CellState>): void
+    +setNeighborhood(unique_ptr<Neighborhood>): void
+    +countAliveNeighbors(r, c): int
+    +nextGeneration(rule): Grid
+    +operator==(other): bool
+    +operator!=(other): bool
+}
+
+class Cell {
+    -state: unique_ptr<CellState>
+    +Cell(unique_ptr<CellState>)
+    +state(): const CellState&
+    +isAlive(): bool
+    +isFixed(): bool
+    +setState(unique_ptr<CellState>): void
+    +nextState(rule, n): unique_ptr<CellState>
+}
+
+interface CellState {
+    +isAlive(): bool
+    +isFixed(): bool
+    +code(): int
+    +clone(): unique_ptr<CellState>
+}
+
+class DeadState {
+    +isAlive(): false
+    +code(): int
+    +clone(): unique_ptr<CellState>
+}
+
+class AliveState {
+    +isAlive(): true
+    +code(): int
+    +clone(): unique_ptr<CellState>
+}
+
+class ObstacleState {
+    -alive: bool
+    +isAlive(): bool
+    +isFixed(): true
+    +code(): int
+    +clone(): unique_ptr<CellState>
+}
+
+interface Rule {
+    +nextState(alive, aliveNeighbors): bool
+    +clone(): unique_ptr<Rule>
+}
+
+class ConwayRule {
+    +nextState(alive, aliveNeighbors): bool
+    +clone(): unique_ptr<Rule>
+}
+
+interface Neighborhood {
+    +neighbors(r, c, rows, cols): vector<Position>
+    +clone(): unique_ptr<Neighborhood>
+}
+
+class BoundedNeighborhood {
+    +neighbors(r, c, rows, cols): vector<Position>
+    +clone(): unique_ptr<Neighborhood>
+}
+
+class ToroidalNeighborhood {
+    +neighbors(r, c, rows, cols): vector<Position>
+    +clone(): unique_ptr<Neighborhood>
+}
+
+class GridLoader <<utility>> {
+    +load(path): Grid {static}
+    +load(stream): Grid {static}
+}
+
+class GridWriter <<utility>> {
+    +write(grid, path) {static}
+    +write(grid, stream) {static}
+}
+
+class ConsoleRenderer {
+    -outputDirectory: path
+    +ConsoleRenderer(outputDirectory)
+    +render(grid, iteration): void
+    +isRunning(): true
+    +outputDirectory(): const path&
+}
+
+class SFMLRenderer {
+    -cellSize: std::size_t
+    -delay: sf::Time
+    -paused: bool
+    -manualStep: bool
+    -window: unique_ptr<sf::RenderWindow>
+    +SFMLRenderer(cellSize, delay)
+    +render(grid, iteration): void
+    +isRunning(): bool
+    +shouldStep(): bool
+    -handleEvents(): void
+    -draw(grid): void
+}
+
+class Application {
+    +run(argc, argv): int
+}
+
+class GameTest <<utility>> {
+    +check(initial, iterations, expected): bool {static}
+    +runAllUnitTests(output): bool {static}
+}
+
+Game --> Grid
+Game --> Rule
+Game ..> Renderer
+Grid ..> Rule
+Renderer <|.. ConsoleRenderer
+Renderer <|.. SFMLRenderer
+ConsoleRenderer ..> GridWriter
+GridLoader ..> Grid
+Grid "1" *-- "*" Cell
+Grid "1" *-- "1" Neighborhood
+Cell "1" *-- "1" CellState
+Cell ..> Rule
+CellState <|.. DeadState
+CellState <|.. AliveState
+CellState <|.. ObstacleState
+Rule <|.. ConwayRule
+Neighborhood <|.. BoundedNeighborhood
+Neighborhood <|.. ToroidalNeighborhood
+Application ..> GridLoader
+Application --> Game
+Application ..> Renderer
+GameTest ..> Game
+@enduml
