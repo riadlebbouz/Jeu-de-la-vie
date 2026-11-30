@@ -1,125 +1,35 @@
-# Projet POO - Jeu de la vie
+LE JEU DE LA VIE
 
-Implémentation C++17 orientée objet du jeu de la vie de Conway.
+<img width="653" height="306" alt="image" src="https://github.com/user-attachments/assets/14047dd8-7048-4f8d-8655-31ba8b404f87" />
 
-## Prérequis
 
-Compilateur C++17. Pour l'interface graphique, SFML 2.6 ou supérieur.
+- Présentation:
 
-Debian/Ubuntu :
+Imaginé en 1970 par le mathématicien John Horton Conway, le jeu de la vie n'a pas de joueur : on choisit un état de départ, puis on observe l'évolution.
+L'univers est une grille de cellules, chacune vivante ou morte. À chaque génération, toutes les cellules sont mises à jour en même temps selon deux règles :
 
-```bash
-sudo apt-get install libsfml-dev
-```
+1. Une cellule morte qui a exactement 3 voisines vivantes devient vivante.
+2. Une cellule vivante qui a 2 ou 3 voisines vivantes le reste, sinon elle meurt.
 
-Fedora :
+Le voisinage d'une cellule est formé des 8 cellules qui l'entourent.
+Ces règles très simples produisent des comportements variés : structures stables, oscillateurs, vaisseaux qui se déplacent (comme le planeur) et canons qui en fabriquent indéfiniment, comme celui de l'image ci-dessus. Le jeu de la vie est d'ailleurs Turing-complet.
 
-```bash
-sudo dnf install SFML-devel
-```
+- Objectifs du projet:
 
-## Compilation
+Modéliser le jeu avec les concepts de la programmation orientée objet et les principes SOLID.
+Séparer la logique métier de l'interface graphique.
+Proposer un mode console et un mode graphique.
+Valider le comportement par des tests unitaires.
+Documenter la conception en UML (classes, séquence, activité).
 
-```bash
-make
-```
+- Fonctionnalités:
 
-Le projet produit :
+Chargement de l'état initial depuis un fichier texte.
+Mode console : export de chaque itération dans un dossier <nom_du_fichier>_out.
+Mode graphique (SFML) : simulation en temps réel, durée entre deux itérations réglable.
+Arrêt quand la grille n'évolue plus ou après un nombre maximal d'itérations.
+Test unitaire vérifiant la grille obtenue après un nombre donné d'itérations.
 
-- `life-console` : mode console, sans dépendance SFML.
-- `life-gui` : mode graphique SFML, lancé directement en graphique.
+Auteurs:
 
-Pour compiler explicitement l'interface graphique :
-
-```bash
-make gui
-```
-
-Vérification complète :
-
-```bash
-make verify
-```
-
-## Utilisation
-
-Mode console :
-
-```bash
-./life-console samples/blinker.txt --max 20
-./life-console samples/blinker.txt -n 20
-```
-
-Les grilles sont écrites dans `<nom_du_fichier>_out/iteration_000000.txt`, puis
-`iteration_000001.txt`, etc. Le chemin peut être changé avec `--output DIR`.
-
-Mode graphique :
-
-```bash
-./life-gui samples/demo.txt --delay 200 --cell-size 16
-```
-
-Commandes de l'interface graphique :
-
-- `Espace` : pause / reprise
-- `Flèche haut` / `Flèche bas` : vitesse
-- `R` : une itération manuelle pendant la pause
-- `Échap` : quitter
-
-Options principales :
-
-- `--console` : force le mode console
-- `--gui` : force le mode graphique
-- `--max N`, `--iterations N` ou `-n N` : nombre maximal d'itérations, 1000 par défaut
-- `--toroidal` : active le voisinage torique
-- `--test` : lance les tests unitaires intégrés
-- `--help` : affiche l'aide
-
-## Format d'entrée
-
-La première ligne contient le nombre de lignes et le nombre de colonnes.
-Les valeurs possibles sont :
-
-- `0` : cellule morte
-- `1` : cellule vivante
-- `2` : obstacle vivant (extension)
-- `3` : obstacle mort (extension)
-
-Exemple :
-
-```text
-5 10
-0 0 1 0 0 0 0 0 0 0
-0 0 0 1 0 0 0 0 0 0
-0 1 1 1 0 0 0 0 0 0
-0 0 0 0 0 0 0 0 0 0
-0 0 0 0 0 0 0 0 0 0
-```
-
-## Conception
-
-Les responsabilités sont séparées :
-
-- `Application` parse la ligne de commande et assemble les objets.
-- `Game` orchestre les itérations et décide de l'arrêt.
-- `Grid` et `Cell` représentent le modèle.
-- `CellState` est une hiérarchie polymorphe des états.
-- `Rule` est une hiérarchie indépendante pour les règles d'évolution.
-- `Neighborhood` permet de changer le voisinage, borné ou torique.
-- `Renderer` est l'interface commune des affichages.
-- `ConsoleRenderer` et `SFMLRenderer` adaptent la sortie sans modifier la logique.
-- `GridLoader` et `GridWriter` gèrent les fichiers.
-- `GameTest` contient les tests unitaires.
-
-Diagrammes :
-
-- Sources PlantUML : `docs/diagrams/*.puml`
-- Images PNG : `docs/diagrams/class.png`, `activity.png`, `sequence.png`
-- Dossier de conception Word final : `docs/Conception_Jeu_de_la_vie.docx`
-- Répartition du travail Word finale : `docs/repartition_travail.docx`
-
-Les images peuvent être régénérées avec :
-
-```bash
-python3 docs/diagrams/generate_diagrams.py
-```
+Issam MERDAS & Riad LEBBOUZ

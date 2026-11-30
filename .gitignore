@@ -1,15 +1,6 @@
-<<<<<<< HEAD
-life-console
-life-gui
-main-debug
-*_out/
-*.o
-.ccls-cache/
-=======
 build/
 *.o
 *.out
 *.exe
 /jeu
 .vscode/
->>>>>>> f829db0f45defbcd2859e79685348a8c5449f3ed
