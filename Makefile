@@ -4,7 +4,7 @@ CXXFLAGS = -std=c++17 -Wall -Wextra -pedantic -Iinclude
 SRC = src/CellState.cpp src/Cell.cpp src/Neighborhood.cpp src/Grid.cpp
 OBJ = $(SRC:.cpp=.o)
 
-TESTS = tests/test_cell
+TESTS = tests/test_cell tests/test_neighborhood tests/test_grid
 
 all: $(OBJ)
 
