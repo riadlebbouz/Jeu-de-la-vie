@@ -1,7 +1,7 @@
-#ifndef RENDERER_HPP
-#define RENDERER_HPP
+#ifndef RENDERER_H
+#define RENDERER_H
 
-#include "Grid.hpp"
+class Grid;
 
 class Renderer
 {

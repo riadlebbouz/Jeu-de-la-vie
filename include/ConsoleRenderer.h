@@ -1,9 +1,9 @@
-#ifndef CONSOLE_RENDERER_HPP
-#define CONSOLE_RENDERER_HPP
+#ifndef CONSOLE_RENDERER_H
+#define CONSOLE_RENDERER_H
 
 #include <filesystem>
 
-#include "Renderer.hpp"
+#include "Renderer.h"
 
 class ConsoleRenderer : public Renderer
 {

@@ -1,5 +1,5 @@
-#ifndef RULE_HPP
-#define RULE_HPP
+#ifndef RULE_H
+#define RULE_H
 
 #include <memory>
 

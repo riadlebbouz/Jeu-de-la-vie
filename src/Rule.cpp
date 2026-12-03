@@ -1,4 +1,4 @@
-#include "Rule.hpp"
+#include "Rule.h"
 
 bool ConwayRule::nextState(bool alive, int aliveNeighbors) const
 {

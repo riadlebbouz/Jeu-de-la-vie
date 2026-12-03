@@ -1,4 +1,4 @@
-#include "Application.hpp"
+#include "Application.h"
 
 #include <filesystem>
 #include <iostream>
@@ -7,23 +7,20 @@
 #include <string>
 
 #ifdef WITH_SFML
-#include <SFML/System/Time.hpp>
-#include "SFMLRenderer.hpp"
+#include "SFMLRenderer.h"
 #endif
 
-#include "ConsoleRenderer.hpp"
-#include "Game.hpp"
-#include "GameTest.hpp"
-#include "GridLoader.hpp"
-#include "Neighborhood.hpp"
-#include "Rule.hpp"
+#include "ConsoleRenderer.h"
+#include "Game.h"
+#include "GridLoader.h"
+#include "Neighborhood.h"
+#include "Rule.h"
 
 namespace
 {
 struct Options
 {
     bool help = false;
-    bool test = false;
 #ifdef DEFAULT_GUI
     bool gui = true;
 #else
@@ -32,7 +29,7 @@ struct Options
     bool toroidal = false;
     int maxIterations = 1000;
     int delayMs = 200;
-    std::size_t cellSize = 16;
+    int cellSize = 16;
     std::filesystem::path input;
     std::filesystem::path output;
 };
@@ -50,7 +47,6 @@ void printUsage(const char* program)
               << "  --delay MS       delay between GUI iterations (default 200)\n"
               << "  --cell-size PX   GUI cell size in pixels (default 16)\n"
               << "  --toroidal       use a toroidal grid\n"
-              << "  --test           run unit tests and exit\n"
               << "  --help           show this help\n";
 }
 
@@ -108,10 +104,6 @@ Options parseOptions(int argc, char** argv)
         {
             options.help = true;
         }
-        else if (argument == "--test")
-        {
-            options.test = true;
-        }
         else if (argument == "--gui")
         {
             options.gui = true;
@@ -135,12 +127,7 @@ Options parseOptions(int argc, char** argv)
         }
         else if (argument == "--cell-size")
         {
-            const std::size_t parsed = parseUnsigned(nextValue(argc, argv, i, argument), argument);
-            if (parsed < 2 || parsed > 100)
-            {
-                throw std::invalid_argument("--cell-size must be between 2 and 100 pixels");
-            }
-            options.cellSize = parsed;
+            options.cellSize = parsePositiveInt(nextValue(argc, argv, i, argument), argument, 2, 100);
         }
         else if (argument == "--output")
         {
@@ -175,11 +162,6 @@ int Application::run(int argc, char** argv)
             return 0;
         }
 
-        if (options.test)
-        {
-            return GameTest::runAllUnitTests(std::cout) ? 0 : 1;
-        }
-
         if (options.input.empty())
         {
             throw std::invalid_argument("an input file is required");
@@ -203,7 +185,8 @@ int Application::run(int argc, char** argv)
 #ifdef WITH_SFML
         if (options.gui)
         {
-            SFMLRenderer renderer(options.cellSize, sf::milliseconds(options.delayMs));
+            SFMLRenderer renderer(game.getGrid().getRows(), game.getGrid().getCols(),
+                                  options.cellSize, options.delayMs);
             game.run(renderer);
             return 0;
         }

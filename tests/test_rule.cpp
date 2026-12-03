@@ -1,4 +1,4 @@
-#include "Rule.hpp"
+#include "Rule.h"
 
 #include <memory>
 
