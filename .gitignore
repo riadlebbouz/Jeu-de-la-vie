@@ -1,0 +1,9 @@
+build/
+*.o
+*.out
+*.exe
+/jeu
+.vscode/
+
+/life-console
+/person-b-tests
