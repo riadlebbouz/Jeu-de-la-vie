@@ -1,31 +1,23 @@
-CXX ?= g++
-CXXFLAGS ?= -std=c++17 -O2 -Wall -Wextra -Wpedantic -Werror
-INCLUDES = -Iinclude -Ishared/include
+CXX      = g++
+CXXFLAGS = -std=c++17 -Wall -Wextra -pedantic -Iinclude
 
-B_SRCS = $(wildcard src/*.cpp)
-B_LIB_SRCS = src/Rule.cpp src/Game.cpp src/GridLoader.cpp src/GridWriter.cpp src/Renderer.cpp src/ConsoleRenderer.cpp
-SHARED_SRCS = $(wildcard shared/src/*.cpp)
-TEST_SHARED_SRCS = $(filter-out shared/src/GameTest.cpp,$(SHARED_SRCS))
-TEST_SRCS = $(wildcard tests/*.cpp)
-HEADERS = $(wildcard include/*.hpp) $(wildcard shared/include/*.hpp)
+SRC = src/CellState.cpp src/Cell.cpp src/Neighborhood.cpp src/Grid.cpp
+OBJ = $(SRC:.cpp=.o)
 
-.PHONY: all test verify clean
+TESTS = tests/test_cell tests/test_neighborhood tests/test_grid
 
-all: life-console
+all: $(OBJ)
 
-life-console: $(B_SRCS) $(SHARED_SRCS) $(HEADERS)
-	$(CXX) $(CXXFLAGS) $(INCLUDES) $(B_SRCS) $(SHARED_SRCS) -o $@
+%.o: %.cpp
+	$(CXX) $(CXXFLAGS) -c $< -o $@
 
-person-b-tests: $(TEST_SRCS) $(B_LIB_SRCS) $(TEST_SHARED_SRCS) $(HEADERS)
-	$(CXX) $(CXXFLAGS) $(INCLUDES) $(TEST_SRCS) $(B_LIB_SRCS) $(TEST_SHARED_SRCS) -o $@
+tests/%: tests/%.cpp $(OBJ)
+	$(CXX) $(CXXFLAGS) $< $(OBJ) -o $@
 
-test: person-b-tests life-console
-	./person-b-tests
-	./life-console --test
-
-verify: person-b-tests life-console
-	./verify.sh
+test: $(TESTS)
+	@for t in $(TESTS); do ./$$t || exit 1; done
 
 clean:
-	rm -f life-console person-b-tests
-	rm -rf *_out
+	rm -f $(OBJ) $(TESTS)
+
+.PHONY: all test clean

@@ -4,6 +4,8 @@ build/
 *.exe
 /jeu
 .vscode/
-
+tests/test_cell
+tests/test_neighborhood
+tests/test_grid
 /life-console
 /person-b-tests
