@@ -23,6 +23,7 @@ public:
     bool isAlive(int r, int c) const;
     bool isFixed(int r, int c) const;
     void setCell(int r, int c, std::unique_ptr<CellState> state);
+    void setNeighborhood(std::unique_ptr<Neighborhood> nbh);
 
     int countAliveNeighbors(int r, int c) const;
 
