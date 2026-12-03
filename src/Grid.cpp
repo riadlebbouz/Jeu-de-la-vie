@@ -64,6 +64,12 @@ void Grid::setCell(int r, int c, std::unique_ptr<CellState> state) {
     cells[index(r, c)].setState(std::move(state));
 }
 
+void Grid::setNeighborhood(std::unique_ptr<Neighborhood> nbh) {
+    if (nbh) {
+        neighborhood = std::move(nbh);
+    }
+}
+
 int Grid::countAliveNeighbors(int r, int c) const {
     int count = 0;
     for (const auto& [nr, nc] : neighborhood->neighbors(r, c, rows, cols)) {
