@@ -1,11 +1,11 @@
-#ifndef GAME_HPP
-#define GAME_HPP
+#ifndef GAME_H
+#define GAME_H
 
 #include <memory>
 
-#include "Grid.hpp"
-#include "Renderer.hpp"
-#include "Rule.hpp"
+#include "Grid.h"
+#include "Renderer.h"
+#include "Rule.h"
 
 class Game
 {

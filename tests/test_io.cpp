@@ -1,5 +1,5 @@
-#include "GridLoader.hpp"
-#include "GridWriter.hpp"
+#include "GridLoader.h"
+#include "GridWriter.h"
 
 #include <exception>
 #include <sstream>

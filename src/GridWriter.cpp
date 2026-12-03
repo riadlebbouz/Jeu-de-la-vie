@@ -1,4 +1,4 @@
-#include "GridWriter.hpp"
+#include "GridWriter.h"
 
 #include <fstream>
 #include <stdexcept>
@@ -16,15 +16,23 @@ void GridWriter::write(const Grid& grid, const std::filesystem::path& path)
 void GridWriter::write(const Grid& grid, std::ostream& output)
 {
     output << grid.getRows() << ' ' << grid.getCols() << '\n';
-    for (std::size_t row = 0; row < grid.getRows(); ++row)
+    for (int row = 0; row < grid.getRows(); ++row)
     {
-        for (std::size_t col = 0; col < grid.getCols(); ++col)
+        for (int col = 0; col < grid.getCols(); ++col)
         {
             if (col > 0)
             {
                 output << ' ';
             }
-            output << grid.at(row, col).state().code();
+            const bool alive = grid.isAlive(row, col);
+            if (grid.isFixed(row, col))
+            {
+                output << (alive ? 2 : 3);
+            }
+            else
+            {
+                output << (alive ? 1 : 0);
+            }
         }
         output << '\n';
     }

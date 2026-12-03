@@ -1,10 +1,10 @@
-#ifndef GRID_WRITER_HPP
-#define GRID_WRITER_HPP
+#ifndef GRID_WRITER_H
+#define GRID_WRITER_H
 
 #include <filesystem>
 #include <iosfwd>
 
-#include "Grid.hpp"
+#include "Grid.h"
 
 class GridWriter
 {

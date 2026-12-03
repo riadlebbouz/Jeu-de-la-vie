@@ -1,4 +1,5 @@
 #include "Grid.h"
+#include "Rule.h"
 #include <stdexcept>
 
 Grid::Grid(int nbRows, int nbCols)
@@ -78,6 +79,22 @@ int Grid::countAliveNeighbors(int r, int c) const {
         }
     }
     return count;
+}
+
+Grid Grid::nextGeneration(const Rule& rule) const {
+    Grid next(rows, cols, neighborhood->clone());
+    for (int r = 0; r < rows; ++r) {
+        for (int c = 0; c < cols; ++c) {
+            if (isFixed(r, c)) {
+                next.setCell(r, c, std::make_unique<ObstacleState>(isAlive(r, c)));
+            } else {
+                const bool alive = rule.nextState(isAlive(r, c), countAliveNeighbors(r, c));
+                next.setCell(r, c, alive ? std::unique_ptr<CellState>(std::make_unique<AliveState>())
+                                         : std::unique_ptr<CellState>(std::make_unique<DeadState>()));
+            }
+        }
+    }
+    return next;
 }
 
 bool Grid::operator==(const Grid& other) const {

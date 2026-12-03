@@ -1,10 +1,10 @@
-#include "ConsoleRenderer.hpp"
+#include "ConsoleRenderer.h"
 
 #include <iomanip>
 #include <sstream>
 #include <utility>
 
-#include "GridWriter.hpp"
+#include "GridWriter.h"
 
 ConsoleRenderer::ConsoleRenderer(std::filesystem::path outputDirectory)
     : outputDirectory_(std::move(outputDirectory))

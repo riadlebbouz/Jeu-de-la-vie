@@ -1,10 +1,10 @@
-#ifndef GRID_LOADER_HPP
-#define GRID_LOADER_HPP
+#ifndef GRID_LOADER_H
+#define GRID_LOADER_H
 
 #include <filesystem>
 #include <iosfwd>
 
-#include "Grid.hpp"
+#include "Grid.h"
 
 class GridLoader
 {
