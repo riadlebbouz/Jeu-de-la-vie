@@ -6,4 +6,5 @@ build/
 .vscode/
 
 /life-console
+/life-gui
 /person-b-tests
