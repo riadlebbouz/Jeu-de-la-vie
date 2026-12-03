@@ -1,0 +1,54 @@
+@startuml
+actor User
+participant main
+participant Application
+participant GridLoader
+participant Game
+participant Grid
+participant Cell
+participant CellState
+participant Rule
+participant Renderer
+
+User -> main: ./life-gui samples/demo.txt (or ./life-console samples/demo.txt)
+main -> Application: run(argc, argv)
+Application -> GridLoader: load(path)
+GridLoader --> Application: Grid
+Application -> Game: Game(Grid, ConwayRule, maxIterations)
+Application -> Game: run(renderer)
+Game -> Renderer: render(grid, iteration)
+
+loop while !isFinished() && isRunning()
+    Game -> Game: isFinished()
+    Game -> Renderer: isRunning()
+    Renderer --> Game: true
+    Game -> Renderer: shouldStep()
+    Renderer --> Game: true
+    Game -> Game: step()
+    Game -> Grid: nextGeneration(rule)
+    loop for each cell
+        Grid -> Cell: nextState(rule, aliveNeighbors)
+        activate Cell
+        Cell -> CellState: isFixed()
+        CellState --> Cell: false
+        Cell -> CellState: isAlive()
+        CellState --> Cell: alive
+        Cell -> Rule: nextState(alive, aliveNeighbors)
+        Rule --> Cell: bool
+        Cell --> Grid: unique_ptr<CellState>
+        deactivate Cell
+    end
+    Grid --> Game: new Grid
+    Game -> Grid: operator==(new Grid)
+    Grid --> Game: changed or not
+    Game -> Game: replace grid, iteration++
+    Game -> Renderer: render(grid, iteration)
+    if step() returned false (stable grid)
+        Game -> Renderer: render(grid, iteration)
+    end
+end
+
+Game --> Application: end of simulation
+Application --> main: return 0
+main --> User: return code 0
+@enduml
