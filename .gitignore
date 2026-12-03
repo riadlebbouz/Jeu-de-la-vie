@@ -10,3 +10,5 @@ tests/test_grid
 /life-console
 /life-gui
 /person-b-tests
+tests/test_gametest
+*_out/

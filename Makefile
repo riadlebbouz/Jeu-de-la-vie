@@ -14,7 +14,7 @@ GUI_SRCS = $(CONSOLE_SRCS) src/SFMLRenderer.cpp
 HEADERS = $(wildcard include/*.h)
 
 TEST_SRCS = tests/test_game.cpp tests/test_io.cpp tests/test_main.cpp tests/test_rule.cpp
-MODEL_TESTS = tests/test_cell tests/test_grid tests/test_neighborhood
+MODEL_TESTS = tests/test_cell tests/test_grid tests/test_neighborhood tests/test_gametest
 
 .PHONY: all gui test verify clean
 
@@ -35,6 +35,9 @@ endif
 person-b-tests: $(TEST_SRCS) $(MODEL_SRCS) $(APP_LIB_SRCS) $(HEADERS)
 	$(CXX) $(CXXFLAGS) $(INCLUDES) $(TEST_SRCS) $(MODEL_SRCS) $(APP_LIB_SRCS) -o $@
 
+tests/test_gametest: tests/test_gametest.cpp src/GameTest.cpp $(MODEL_SRCS) $(APP_LIB_SRCS) $(HEADERS)
+	$(CXX) $(CXXFLAGS) $(INCLUDES) $< src/GameTest.cpp $(MODEL_SRCS) $(APP_LIB_SRCS) -o $@
+	
 tests/%: tests/%.cpp $(MODEL_SRCS) $(HEADERS)
 	$(CXX) $(CXXFLAGS) $(INCLUDES) $< $(MODEL_SRCS) -o $@
 
