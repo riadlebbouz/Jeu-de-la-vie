@@ -30,6 +30,20 @@ Mode graphique (SFML) : simulation en temps réel, durée entre deux itérations
 Arrêt quand la grille n'évolue plus ou après un nombre maximal d'itérations.
 Test unitaire vérifiant la grille obtenue après un nombre donné d'itérations.
 
+- Compilation et lancement:
+
+```bash
+make                # mode console -> life-console
+make gui            # mode graphique -> life-gui (nécessite SFML : sudo apt install libsfml-dev)
+make verify         # tests unitaires + vérifications
+
+./life-console samples/glider.txt --max 4 --output glider_out
+./life-gui samples/glider.txt --delay 150 --cell-size 16
+```
+
+Options: `--console`, `--gui`, `--max N`, `--output DIR`, `--delay MS`, `--cell-size PX`, `--toroidal`, `--test`.
+En mode graphique : `Espace` met en pause, `R` avance d'une génération en pause, `Haut`/`Bas` règlent la vitesse, `Échap` quitte.
+
 Auteurs:
 
 Issam MERDAS & Riad LEBBOUZ
